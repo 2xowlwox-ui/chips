@@ -34,7 +34,6 @@
       position: relative;
     }
 
-    /* плавающие фоновые сферы для эффекта liquid glass */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -51,32 +50,9 @@
       animation: float 16s infinite ease-in-out alternate;
     }
 
-    .orb-1 {
-      width: 440px;
-      height: 440px;
-      background: var(--red-glow);
-      top: -12%;
-      left: 14%;
-    }
-
-    .orb-2 {
-      width: 380px;
-      height: 380px;
-      background: #4a000b;
-      bottom: 4%;
-      right: 10%;
-      animation-delay: -5s;
-    }
-
-    .orb-3 {
-      width: 280px;
-      height: 280px;
-      background: var(--red-bright);
-      top: 45%;
-      left: 45%;
-      opacity: 0.24;
-      animation-duration: 22s;
-    }
+    .orb-1 { width: 440px; height: 440px; background: var(--red-glow); top: -12%; left: 14%; }
+    .orb-2 { width: 380px; height: 380px; background: #4a000b; bottom: 4%; right: 10%; animation-delay: -5s; }
+    .orb-3 { width: 280px; height: 280px; background: var(--red-bright); top: 45%; left: 45%; opacity: 0.24; animation-duration: 22s; }
 
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
@@ -84,7 +60,6 @@
       100% { transform: translate(-30px, 40px) scale(0.95); }
     }
 
-    /* единая стеклянная панель навигации (dock) */
     header {
       width: 100%;
       max-width: 880px;
@@ -206,7 +181,6 @@
         0 10px 24px rgba(217, 4, 41, 0.32);
     }
 
-    /* неактивная кнопка для будущих проектов */
     .glass-pill.disabled {
       padding: 10px 24px;
       border-color: rgba(255, 255, 255, 0.08);
@@ -216,7 +190,6 @@
       pointer-events: none;
     }
 
-    /* основной стеклянный контейнер */
     main {
       width: 100%;
       max-width: 880px;
@@ -249,7 +222,6 @@
       overflow: hidden;
     }
 
-    /* плавная смена вкладок */
     .tab-content {
       display: none;
       opacity: 0;
@@ -307,7 +279,6 @@
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
     }
 
-    /* сетка проектов */
     .projects-grid {
       width: 100%;
       display: grid;
@@ -364,7 +335,6 @@
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
     }
 
-    /* сетка товаров мерча */
     .merch-grid {
       width: 100%;
       display: grid;
@@ -424,8 +394,8 @@
 
     .merch-footer-note {
       width: 100%;
-      margin-top: 6px;
-      padding: 14px 20px 14px 24px;
+      margin-top: 4px;
+      padding: 14px 20px;
       border-radius: 9999px;
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: rgba(255, 255, 255, 0.03);
@@ -441,7 +411,6 @@
       text-align: left;
     }
 
-    /* список контактов */
     .contacts-list {
       width: 100%;
       max-width: 480px;
@@ -489,7 +458,6 @@
       color: var(--text-muted);
     }
 
-    /* футер */
     footer {
       width: 100%;
       padding: 16px 24px 28px;
@@ -567,7 +535,7 @@
 
   <main>
     <div class="glass-card">
-      <!-- главная страница -->
+
       <section id="tab-home" class="tab-content visible">
         <img src="logo.png" alt="chips" class="hero-logo">
         <h1>многофункциональная команда chips</h1>
@@ -580,7 +548,6 @@
         </div>
       </section>
 
-      <!-- вкладка проекты -->
       <section id="tab-projects" class="tab-content">
         <h1>проекты</h1>
         <p>актуальные и архивные разработки команды chips.</p>
@@ -591,16 +558,36 @@
             <span class="badge-closed">закрыт</span>
             <span class="glass-pill disabled">перейти</span>
           </div>
-
           <div class="sub-glass-card">
             <div class="project-title">чипс. путь к власти 2</div>
+            <span class="badge-dev">в разработке</span>
+            <span class="glass-pill disabled">перейти</span>
+          </div>
+          <div class="sub-glass-card">
+            <div class="project-title">CHIPS MUSIC</div>
+            <button class="glass-pill action-btn" onclick="copyAndNotify('@the_chipsmusicbot')">@the_chipsmusicbot</button>
+          </div>
+          <div class="sub-glass-card">
+            <div class="project-title">CHIPS-OGE</div>
+            <button class="glass-pill action-btn" onclick="copyAndNotify('@the_chipsogebpt')">@the_chipsogebpt</button>
+          </div>
+          <div class="sub-glass-card">
+            <div class="project-title">Ведьмин шабан</div>
+            <button class="glass-pill action-btn" onclick="copyAndNotify('@the_witchessabbathbot')">@the_witchessabbathbot</button>
+          </div>
+          <div class="sub-glass-card">
+            <div class="project-title">CHIPS AI</div>
+            <span class="badge-dev">в разработке</span>
+            <span class="glass-pill disabled">перейти</span>
+          </div>
+          <div class="sub-glass-card">
+            <div class="project-title">Мем.</div>
             <span class="badge-dev">в разработке</span>
             <span class="glass-pill disabled">перейти</span>
           </div>
         </div>
       </section>
 
-      <!-- вкладка мерч -->
       <section id="tab-merch" class="tab-content">
         <h1>мерч</h1>
 
@@ -612,7 +599,6 @@
             <div class="merch-name">рашгард</div>
             <span class="badge-closed">нет в наличии</span>
           </div>
-
           <div class="merch-card">
             <div class="merch-img-wrap">
               <img src="shorts.png" alt="шорты">
@@ -620,7 +606,6 @@
             <div class="merch-name">шорты</div>
             <span class="badge-closed">нет в наличии</span>
           </div>
-
           <div class="merch-card">
             <div class="merch-img-wrap">
               <img src="shopper.png" alt="шоппер">
@@ -631,34 +616,26 @@
         </div>
 
         <div class="merch-footer-note">
-          <span>по поводу наличия и покупки писать в телеграм</span>
-          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="glass-pill action-btn">перейти</a>
+          <span>по вопросам покупки — писать в ЛС</span>
+          <button class="glass-pill action-btn" onclick="copyAndNotify('@chips_tg')">@chips_tg</button>
         </div>
       </section>
 
-      <!-- вкладка контакты -->
       <section id="tab-contacts" class="tab-content">
         <h1>контакты</h1>
-        <p>связаться с командой по любым вопросам можно напрямую в telegram:</p>
+        <p>связаться с командой можно напрямую.</p>
 
         <div class="contacts-list">
           <div class="contact-row">
             <div class="contact-info">
               <span class="contact-title">телеграм</span>
-              <span class="contact-sub">@chips_tg • личные сообщения</span>
+              <span class="contact-sub">по всем вопросам — писать в личные сообщения</span>
             </div>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="glass-pill action-btn">перейти</a>
-          </div>
-
-          <div class="contact-row">
-            <div class="contact-info">
-              <span class="contact-title">телеграм-канал</span>
-              <span class="contact-sub">анонсы проектов, новости и дропы</span>
-            </div>
-            <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="glass-pill action-btn">перейти</a>
+            <button class="glass-pill action-btn" onclick="copyAndNotify('@chips_tg')">@chips_tg</button>
           </div>
         </div>
       </section>
+
     </div>
   </main>
 
@@ -677,7 +654,7 @@
 
       tabs.forEach(tab => {
         tab.style.opacity = '0';
-        tab.style.transform = 'translateY(14px) scale(0.98)';
+        tab.style.transform = 'translateY(14px) scale(0.98);
         setTimeout(() => {
           tab.classList.remove('visible');
           if (tab.id === 'tab-' + tabName) {
@@ -690,6 +667,41 @@
         }, 220);
       });
     }
+
+    function copyAndNotify(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const notify = document.createElement('div');
+        notify.textContent = 'Скопировано: ' + text;
+        notify.style.cssText = `
+          position: fixed;
+          bottom: 24px;
+          left: 50%;
+          transform: translateX(-50%);
+          background: linear-gradient(135deg, rgba(217, 4, 41, 0.92), rgba(110, 0, 18, 0.85));
+          color: #ffffff;
+          padding: 12px 26px;
+          border-radius: 24px;
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
+          box-shadow: 0 12px 32px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.2);
+          z-index: 1000;
+          opacity: 0;
+          transition: opacity 0.4s;
+          font-size: 14px;
+          font-weight: 500;
+          letter-spacing: 0.02em;
+        `;
+        document.body.appendChild(notify);
+        requestAnimationFrame(() => { notify.style.opacity = '1'; });
+        setTimeout(() => {
+          notify.style.opacity = '0';
+          setTimeout(() => notify.remove(), 450);
+        }, 1300);
+      }).catch(err => {
+        console.error('Ошибка копирования:', err);
+      });
+    }
   </script>
+
 </body>
 </html>
