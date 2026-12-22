@@ -575,16 +575,6 @@
             <div class="project-title">Ведьмин шабан</div>
             <button class="glass-pill action-btn" onclick="copyAndNotify('@the_witchessabbathbot')">@the_witchessabbathbot</button>
           </div>
-          <div class="sub-glass-card">
-            <div class="project-title">CHIPS AI</div>
-            <span class="badge-dev">в разработке</span>
-            <span class="glass-pill disabled">перейти</span>
-          </div>
-          <div class="sub-glass-card">
-            <div class="project-title">Мем.</div>
-            <span class="badge-dev">в разработке</span>
-            <span class="glass-pill disabled">перейти</span>
-          </div>
         </div>
       </section>
 
@@ -654,7 +644,7 @@
 
       tabs.forEach(tab => {
         tab.style.opacity = '0';
-        tab.style.transform = 'translateY(14px) scale(0.98);
+        tab.style.transform = 'translateY(14px) scale(0.98)';
         setTimeout(() => {
           tab.classList.remove('visible');
           if (tab.id === 'tab-' + tabName) {
